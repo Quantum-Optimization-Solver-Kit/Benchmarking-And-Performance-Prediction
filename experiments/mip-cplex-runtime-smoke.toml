@@ -1,0 +1,22 @@
+# The real experiment, for small number of instances
+
+extends = "mip-cplex-runtime.toml"
+
+[dataset]
+limit = 20
+
+[[solvers]]
+plugin = "cplex"
+time_budget_sec = 60
+
+[[tasks]]
+plugin = "runtime_aft"
+test_fraction = 0.30
+cv_folds = 2
+optuna_trials = 3
+max_boost_rounds = 200
+bootstrap_samples = 100
+
+[run]
+num_shards = 4
+max_parallel = 4

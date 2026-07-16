@@ -1,0 +1,54 @@
+# Predict how long CPLEX takes on a MIPLIB 2017 instance, from explanatory-variables
+# computed before solving.
+
+[experiment]
+name = "mip-cplex-runtime"
+problem_type = "mip"
+
+[dataset]
+plugin = "miplib2017"
+difficulty = ["easy", "hard", "open"]
+limit = 0
+
+[features]
+plugin = "mip_hutter"
+# Seconds CPLEX may spend collecting the probing features. This defines what the
+# 'mipgap', 'nodecnt' and 'cplex_prob_time' columns mean, so it must not vary
+# between runs.
+probe_time_limit_sec = 5
+# Seconds before one instance's explanatory-variables extraction is abandoned entirely.
+timeout_sec = 120
+
+[[solvers]]
+plugin = "cplex"
+# Seconds a solver may spend on one instance. An instance that hits this is
+# right-censored.
+
+time_budget_sec = 3600
+# Threads per solve. Keep at 1: a parallel solve's wall time depends on the
+# machine.
+threads = 1
+
+[[tasks]]
+plugin = "runtime_aft"
+# Which measurement is the label. Wall clock includes process start-up and model reading.
+runtime_column = "wall_runtime_sec"
+# Durations are clipped up to this before modelling: AFT needs a strictly positive
+# label, and a runtime below a few milliseconds is not measurable.
+runtime_floor_sec = 0.005
+
+# Values for: a stratified hold-out and a tuning CV.
+test_fraction = 0.20
+cv_folds = 5
+optuna_trials = 150
+# xgboost specific parameters
+max_boost_rounds = 5000
+early_stopping_rounds = 50
+# Resamples of the test set behind the reported interval to include variance and mean.
+bootstrap_samples = 1000
+seed = 1234
+
+# Infrastructure, not experiment definition.
+[run]
+num_shards = 64
+max_parallel = 8

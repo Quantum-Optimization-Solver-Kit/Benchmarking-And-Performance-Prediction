@@ -1,0 +1,14 @@
+.git
+.gitignore
+.idea
+.DS_Store
+**/__pycache__
+**/*.pyc
+
+data
+results
+
+tests
+
+*.sif
+*.tar
