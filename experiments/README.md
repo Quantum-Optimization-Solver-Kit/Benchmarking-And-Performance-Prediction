@@ -13,15 +13,22 @@ make all EXPERIMENT=experiments/toy.toml
 
 ## The configs
 `toy.toml` | Synthetic data and a fake solver. Runs in seconds, needs no CPLEX.
+
 `mip-cplex-runtime.toml` | The real experiment: CPLEX on all of MIPLIB 2017.
-`mip-cplex-runtime-smoke.toml`
+
+`mip-cplex-runtime-smoke.toml` | A vertical slice of mip-cplex-runtime.toml experiment.
 
 ## Sections
 `[experiment]` | The name, and the problem type the pieces must agree on
+
 `[dataset]` | Which instances to run on
+
 `[features]` | explanatory-variables
+
 `[[solvers]]` | Which solver to run, and its time budget
+
 `[[tasks]]` | What to predict, and how the model is fitted and scored
+
 `[run]` | Shard count and parallelism
 
 
